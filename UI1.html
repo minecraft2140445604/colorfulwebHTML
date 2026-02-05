@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>魔幻多色动态背景</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            padding: 2rem;
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        h1 {
+            color: white;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.2rem;
+            line-height: 1.6;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+
+        }
+
+        .control-panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 5px;
+            padding: 1.5rem;
+            display: inline-block;
+            margin-top: 2rem;
+        }
+
+        button {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            margin: 0 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        /* 魔幻背景样式 */
+        .magic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .color-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.7;
+            animation-duration: 15s;
+            animation-iteration-count: infinite;
+            animation-timing-function: ease-in-out;
+        }
+
+        /* 颜色块定义 */
+        .blob-1 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(45deg, #ff0080, #ff8c00);
+            top: 10%;
+            left: 5%;
+            animation-name: move1;
+        }
+
+        .blob-2 {
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(45deg, #00ff80, #0080ff);
+            top: 60%;
+            left: 70%;
+            animation-name: move2;
+            animation-delay: 2s;
+        }
+
+        .blob-3 {
+            width: 450px;
+            height: 450px;
+            background: linear-gradient(45deg, #8000ff, #ff0080);
+            top: 20%;
+            left: 80%;
+            animation-name: move3;
+            animation-delay: 4s;
+        }
+
+        .blob-4 {
+            width: 550px;
+            height: 550px;
+            background: linear-gradient(45deg, #ffff00, #00ffff);
+            top: 70%;
+            left: 10%;
+            animation-name: move4;
+            animation-delay: 1s;
+        }
+
+        .blob-5 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(45deg, #ff8000, #80ff00);
+            top: 40%;
+            left: 40%;
+            animation-name: move5;
+            animation-delay: 3s;
+        }
+
+        /* 动画定义 */
+        @keyframes move1 {
+            0%, 100%{ transform: translate(0, 0) scale(1); }
+            25% { transform: translate(100px, 150px) scale(1.2); }
+            50% { transform: translate(200px, -50px) scale(0.9); }
+            75% { transform: translate(-100px, 100px) scale(1.1); }
+        }
+
+        @keyframes move2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(-150px, 100px) scale(1.1); }
+            50% { transform: translate(100px, -150px) scale(0.8); }
+            75% { transform: translate(50px, 200px) scale(1.3); }
+        }
+
+        @keyframes move3 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(200px, -100px) scale(1.3); }
+            50% { transform: translate(-150px, 150px) scale(0.9); }
+            75% { transform: translate(100px, 50px) scale(1.1); }
+        }
+
+        @keyframes move4 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(-200px, 50px) scale(1.2); }
+            50% { transform: translate(150px, -100px) scale(0.8); }
+            75% { transform: translate(-50px, -150px) scale(1.1); }
+        }
+
+        @keyframes move5 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -200px) scale(1.1); }
+            50% { transform: translate(-100px, 100px) scale(1.3); }
+            75% { transform: translate(200px, 50px) scale(0.9); }
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            p { font-size: 1rem; padding: 0 1rem; }
+
+            .color-blob {
+                width: 300px !important;
+                height: 300px !important;
+                filter: blur(30px);
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- 魔幻背景 -->
+<div class="magic-bg">
+    <div class="color-blob blob-1"></div>
+    <div class="color-blob blob-2"></div>
+    <div class="color-blob blob-3"></div>
+    <div class="color-blob blob-4"></div>
+    <div class="color-blob blob-5"></div>
+</div>
+
+<!-- 内容区域 -->
+<div class="container">
+    <h1>魔幻多色动态背景</h1>
+    <p>这是一个使用纯CSS创建的魔幻多色动态背景。背景由多个模糊的颜色块组成，这些颜色块在不断移动、缩放，创造出梦幻般的视觉效果。所有效果仅使用CSS实现，没有使用任何JavaScript。</p>
+
+    <div class="control-panel">
+        <button onclick="changeSpeed('slow')">慢速模式</button>
+        <button onclick="changeSpeed('normal')">正常速度</button>
+        <button onclick="changeSpeed('fast')">快速模式</button>
+        <button onclick="toggleAnimation()">暂停/继续</button>
+    </div>
+</div>
+
+<script>
+    // 简单的控制功能
+    function changeSpeed(speed) {
+        const blobs = document.querySelectorAll('.color-blob');
+        let duration;
+
+        if (speed === 'slow') {
+            duration = '25s';
+        } else if (speed === 'fast') {
+            duration = '8s';
+        } else {
+            duration = '15s';
+        }
+
+        blobs.forEach(blob => {
+            blob.style.animationDuration = duration;
+        });
+    }
+
+    function toggleAnimation() {
+        const blobs = document.querySelectorAll('.color-blob');
+        const isPaused = blobs[0].style.animationPlayState === 'paused';
+
+        blobs.forEach(blob => {
+            blob.style.animationPlayState = isPaused ? 'running' : 'paused';
+        });
+    }
+</script>
+</body>
+</html>
